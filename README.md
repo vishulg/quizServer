@@ -1,1 +1,1 @@
-# quizServer
+# QuizApp Server
