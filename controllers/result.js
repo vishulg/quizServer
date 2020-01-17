@@ -25,8 +25,8 @@ router.post('/save', function (req, res) {
             if(err){
                 res.status(404).send({message:"bad request"})
             }
-            console.log('Saved');
-            res.status(200).send('Saved');
+            console.log(result);
+            res.status(200).send(result);
         })
     }
     catch(e){
@@ -37,6 +37,20 @@ router.post('/save', function (req, res) {
 router.get('/getAll', function(req, res) {
     try {
         resultModel.find({}).populate('user_id quiz_id', 'name category').exec(function (err, rslt) {
+            if (err) console.log(err)
+            res.status(200).send(rslt);
+
+        });
+    }
+    catch(e){
+        res.status(404).send(e);
+    } 
+})
+
+router.post('/getOne', function(req, res) {
+    try {
+        const user_id = req.body.user_id;
+        resultModel.findOne({user_id: user_id}).populate('user_id quiz_id', 'name category').exec(function (err, rslt) {
             if (err) console.log(err)
             res.status(200).send(rslt);
 

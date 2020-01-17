@@ -19,7 +19,6 @@ router.post('/save', function (req, res) {
             data: data,
             
         })
-        console.log(saveQuiz);
         res.send(saveQuiz);
         saveQuiz.save(function(err,result){
             if(err){
