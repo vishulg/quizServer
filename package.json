@@ -10,7 +10,7 @@
     "cors": "^2.8.4",
     "express": "~4.15.5",
     "mongoose": "^5.0.0-rc1",
-    "nodemon": "^1.13.3",
+    "nodemon": "^3.1.14",
     "request": "^2.83.0",
     "serialport": "^6.0.4"
   }
